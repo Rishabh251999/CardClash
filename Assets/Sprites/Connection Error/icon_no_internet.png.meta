@@ -118,10 +118,10 @@ TextureImporter:
       name: icon_no_internet_0
       rect:
         serializedVersion: 2
-        x: 51
-        y: 0
-        width: 437
-        height: 415
+        x: 80
+        y: 3
+        width: 397
+        height: 379
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}

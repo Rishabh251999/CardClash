@@ -5,6 +5,9 @@ TextureImporter:
   - first:
       213: -6028915705013815582
     second: icon_server_down_0
+  - first:
+      213: 4531283586620689783
+    second: icon_server_down_1
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -118,10 +121,10 @@ TextureImporter:
       name: icon_server_down_0
       rect:
         serializedVersion: 2
-        x: 25
-        y: 0
-        width: 487
-        height: 487
+        x: 379
+        y: 507
+        width: 49
+        height: 5
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -132,6 +135,28 @@ TextureImporter:
       bones: []
       spriteID: 2e6b0eddb1df45ca0800000000000000
       internalID: -6028915705013815582
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icon_server_down_1
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 0
+        width: 449
+        height: 454
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77d851d0a6a52ee30800000000000000
+      internalID: 4531283586620689783
       vertices: []
       indices: 
       edges: []
@@ -151,6 +176,7 @@ TextureImporter:
       entries: []
     nameFileIdTable:
       icon_server_down_0: -6028915705013815582
+      icon_server_down_1: 4531283586620689783
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

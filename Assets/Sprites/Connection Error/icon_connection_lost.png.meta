@@ -118,10 +118,10 @@ TextureImporter:
       name: icon_connection_lost_0
       rect:
         serializedVersion: 2
-        x: 24
-        y: 14
-        width: 429
-        height: 448
+        x: 100
+        y: 81
+        width: 330
+        height: 328
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}

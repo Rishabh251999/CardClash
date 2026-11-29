@@ -133,7 +133,7 @@ namespace CardClash
 
         private void OnBackButtonClicked()
         {
-            _uiManager.SetState(ScreenType.Lobby, false);
+            _uiManager.SetState(ScreenType.MainScreen, false);
         }
 
         private void OnCreateButtonClicked()

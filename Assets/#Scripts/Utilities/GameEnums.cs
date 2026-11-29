@@ -6,6 +6,7 @@ namespace CardClash
         Room,
         Game,
         Login,
+        MainScreen,
         Lobby,
         Settings,
         Loading,
@@ -13,6 +14,8 @@ namespace CardClash
         HouseRules,
         Instructions,
         ConnectionError,
+        Matchmaking,      // NEW - For "FINDING MATCH" screen
+        MatchFound,
     }
 
     public enum NotificationType

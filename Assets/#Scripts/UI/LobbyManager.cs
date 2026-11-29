@@ -1,4 +1,3 @@
-using DG.Tweening;
 using Mirror;
 using System;
 using System.Collections.Generic;
@@ -20,10 +19,7 @@ namespace CardClash
 
         [Space(5f)]
         [Header("UI References")]
-
-        [SerializeField] private Button _createButton;
-        [SerializeField] private Button _settingsButton;
-
+        [SerializeField] private Button _backButton;
         [Space(2.5f)]
         [SerializeField] private CanvasGroup _noRoomsCanvasGroup;
 
@@ -41,8 +37,6 @@ namespace CardClash
 
         private ClientRoomRepository _clientRoomRepository;
 
-        private ScreenType _previousState;
-
         #endregion
 
         #region Unity Lifecycle 
@@ -51,20 +45,17 @@ namespace CardClash
 
         private void Start()
         {
-            _createButton.AddListenerSafe(RequestCreateRoom);
-            _settingsButton.AddListenerSafe(OnSettingsButtonClick);
-
-            if (_uiManager is { })
-                _uiManager.OnStateChanged += OnStateChanged;
+            _backButton.AddListenerSafe(OnBackButtonClick);
         }
 
         private void OnDestroy()
         {
-            _createButton.RemoveListenerSafe(RequestCreateRoom);
-            _settingsButton.RemoveListenerSafe(OnSettingsButtonClick);
+            _backButton.RemoveListenerSafe(OnBackButtonClick);
+        }
 
-            if (_uiManager is { })
-                _uiManager.OnStateChanged -= OnStateChanged;
+        private void OnBackButtonClick()
+        {
+            _uiManager.SetState(ScreenType.MainScreen);
         }
 
         #endregion
@@ -89,21 +80,6 @@ namespace CardClash
             _noRoomsCanvasGroup.alpha = openRooms.Count == 0 ? 1f : 0f;
         }
 
-
-        [ClientCallback]
-        private void RequestCreateRoom()
-        {
-            _uiManager.SetState(ScreenType.RoomInfo, false);
-        }
-
-        private void OnSettingsButtonClick()
-        {
-            SettingsIconRotation();
-
-            _uiManager.SetState(ScreenType.Settings, false);
-        }
-
-
         [ClientCallback]
         private void RequestJoinRoom()
         {
@@ -118,23 +94,6 @@ namespace CardClash
                 serverRoomOperation = ServerRoomOperation.Join,
                 roomCode = _clientRoomRepository.SelectedRoom
             });
-        }
-
-        private void SettingsIconRotation()
-        {
-            var transform = _settingsButton.transform.eulerAngles;
-
-            _settingsButton.transform.DORotate(
-                new Vector3(transform.x, transform.y, transform.z - 360f),
-                0.25f, RotateMode.FastBeyond360).SetEase(Ease.InOutSine);
-        }
-
-        private void OnStateChanged(ScreenType state)
-        {
-            if (state is ScreenType.Lobby && _previousState is ScreenType.Settings)
-                SettingsIconRotation();
-
-            _previousState = state;
         }
 
         #endregion

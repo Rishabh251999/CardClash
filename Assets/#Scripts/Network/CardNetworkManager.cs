@@ -228,7 +228,7 @@ namespace CardClash
         private void HandleLoadingBarComplete()
         {
             _loadingManager.OnLoadingComplete -= HandleLoadingBarComplete;
-            _uiManager.SetState(ScreenType.Lobby, false);
+            _uiManager.SetState(ScreenType.MainScreen, false);
         }
 
         /// <summary>
@@ -262,8 +262,6 @@ namespace CardClash
             _isHandlingClientDisconnect = true;
 
             var errorType = GetDisconnectErrorType();
-
-            Debug.Log($"Client disconnected from server. Error type: {errorType}");
 
             StartCoroutine(IE_OnClientDisconnect(errorType));
         }
