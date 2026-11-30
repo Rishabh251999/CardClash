@@ -36,6 +36,7 @@ namespace CardClash
 
         private RoomService _roomService;
         private MatchService _matchService;
+        private QuickMatchService _quickMatchService;
         private readonly ServerRoomRepository _serverRepo = new();
         private readonly ClientRoomRepository _clientRepo = new();
         internal ClientRoomRepository ClientRoomRepository => _clientRepo;
@@ -60,11 +61,14 @@ namespace CardClash
 
             _matchService = new(_serverRepo, matchControllerPrefab, _deckRules, () => SendRoomList());
 
+            _quickMatchService = new(_serverRepo, matchControllerPrefab, _deckRules);
+
             _reconnectService = new(_serverRepo, this, () => SendRoomList());
 
             _lobbyManager.Initialize(_clientRepo);
 
-            _serverMessageHandler = new(_serverRepo, _roomService, _matchService, SendRoomList);
+            _serverMessageHandler = new(_serverRepo, _roomService, 
+                _matchService, _quickMatchService, SendRoomList);
             _serverConnectionHandler = new(_serverRepo, _reconnectService, _roomService, _matchService,
                 _serverMessageHandler, () => SendRoomList());
 

@@ -1,4 +1,5 @@
 using DG.Tweening;
+using Mirror;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -56,8 +57,7 @@ namespace CardClash
         {
             var transform = _settingsButton.transform.eulerAngles;
 
-            _settingsButton.transform.DORotate(new Vector3(transform.x, 
-                transform.y, transform.z - 360f), 0.25f, 
+            _settingsButton.transform.DORotate(new Vector3(transform.x, transform.y, transform.z - 360f), 0.25f, 
                 RotateMode.FastBeyond360).SetEase(Ease.InOutSine);
         }
 
@@ -82,7 +82,12 @@ namespace CardClash
 
         private void OnQuickMatchButtonClick()
         {
-            // TO DO...
+            //_uiManager.SetState(ScreenType.Matchmaking);
+
+            NetworkClient.Send(new ServerRoomMessage
+            {
+                serverRoomOperation = ServerRoomOperation.QuickMatchJoin
+            });
         }
 
 

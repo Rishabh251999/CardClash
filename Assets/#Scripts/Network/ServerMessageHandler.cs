@@ -12,14 +12,16 @@ namespace CardClash
         private readonly ServerRoomRepository _serverRepo;
         private readonly RoomService _roomService;
         private readonly MatchService _matchService;
+        private readonly QuickMatchService _quickMatchService;
         private readonly Action<NetworkConnectionToClient> _sendRoomList;
 
         public ServerMessageHandler(ServerRoomRepository serverRepo, RoomService roomService,
-            MatchService matchService, Action<NetworkConnectionToClient> sendRoomList)
+            MatchService matchService, QuickMatchService quickMatchService, Action<NetworkConnectionToClient> sendRoomList)
         {
             _serverRepo = serverRepo;
             _roomService = roomService;
             _matchService = matchService;
+            _quickMatchService = quickMatchService;
             _sendRoomList = sendRoomList;
         }
 
@@ -51,6 +53,10 @@ namespace CardClash
 
                 case ServerRoomOperation.Ready:
                     _roomService.ToggleReady(conn, msg.roomCode);
+                    break;
+
+                case ServerRoomOperation.QuickMatchJoin:
+                    _quickMatchService.JoinQueue(conn);
                     break;
 
                 case ServerRoomOperation.Start:

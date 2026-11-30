@@ -52,7 +52,9 @@ namespace CardClash
         List,
         Start,
         Ready,
-        Cancel
+        Cancel,
+        QuickMatchJoin,
+        QuickMatchCancel
     }
 
     public enum ServerDeckOperation : byte
@@ -78,7 +80,10 @@ namespace CardClash
         Started,
         MatchEndedByOwner, 
         MatchEndedByTimeout,
-        Error
+        Error,
+        QuickMatchQueued,
+        QuickMatchFound,
+        QuickMatchCancelled
     }
 
     public enum ClientDeckOperation : byte
