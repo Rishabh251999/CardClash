@@ -59,6 +59,10 @@ namespace CardClash
                     _quickMatchService.JoinQueue(conn);
                     break;
 
+                case ServerRoomOperation.QuickMatchCancel:
+                    _quickMatchService.LeaveQueue(conn);
+                    break;
+
                 case ServerRoomOperation.Start:
                     _matchService.StartMatch(conn);
                     break;

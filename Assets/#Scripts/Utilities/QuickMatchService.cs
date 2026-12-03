@@ -20,12 +20,14 @@ namespace CardClash
         private readonly Dictionary<Guid, CardGameController> _matchControllers = new();
 
         private readonly DeckRulesSO _deckRules;
+        private readonly MatchService _matchService;
         private readonly ServerRoomRepository _serverRepo;
         private readonly CardGameController _cardGameControllerPrefab;
 
-        internal QuickMatchService(ServerRoomRepository serverRepo, CardGameController cardGameControllerPrefab, DeckRulesSO deckRules)
+        internal QuickMatchService(ServerRoomRepository serverRepo, MatchService matchService, CardGameController cardGameControllerPrefab, DeckRulesSO deckRules)
         {
             _serverRepo = serverRepo;
+            _matchService = matchService;
             _cardGameControllerPrefab = cardGameControllerPrefab;
             _deckRules = deckRules;
         }
@@ -42,11 +44,29 @@ namespace CardClash
             if (_queue.Contains(conn))
                 return;
 
-            _serverRepo.WaitingConnections.Add(conn);
-
             _queue.Add(conn);
 
             Debug.Log($"Player {conn.connectionId} joined Quick Match queue. Queue size: {_queue.Count}");
+
+            TryFormMatch();
+        }
+
+        [Server]
+        internal void LeaveQueue(NetworkConnectionToClient conn)
+        {
+            if (_queue.Remove(conn))
+                conn.Send(new ClientRoomMessage { clientRoomOperation = ClientRoomOperation.QuickMatchCancelled });
+        }
+
+        [Server]
+        private void TryFormMatch()
+        {
+            if (_queue.Count < RequiredPlayers) return;
+
+            var players = _queue.GetRange(0, RequiredPlayers);
+            _queue.RemoveRange(0, RequiredPlayers);
+
+            _matchService.StartQuickMatch(players, StartingCards, AllowStacking, NoPowerCardFinish, PlaySameNumber);
         }
     }
 }

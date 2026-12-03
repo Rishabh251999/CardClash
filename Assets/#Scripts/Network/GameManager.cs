@@ -61,7 +61,7 @@ namespace CardClash
 
             _matchService = new(_serverRepo, matchControllerPrefab, _deckRules, () => SendRoomList());
 
-            _quickMatchService = new(_serverRepo, matchControllerPrefab, _deckRules);
+            _quickMatchService = new(_serverRepo, _matchService, matchControllerPrefab, _deckRules);
 
             _reconnectService = new(_serverRepo, this, () => SendRoomList());
 
@@ -70,7 +70,7 @@ namespace CardClash
             _serverMessageHandler = new(_serverRepo, _roomService, 
                 _matchService, _quickMatchService, SendRoomList);
             _serverConnectionHandler = new(_serverRepo, _reconnectService, _roomService, _matchService,
-                _serverMessageHandler, () => SendRoomList());
+                _serverMessageHandler, _quickMatchService, () => SendRoomList());
 
             _roomNavigationController = new(_clientRepo, _uiManager, _lobbyManager);
             _clientMessageHandler = new(_clientRepo, _roomManager, _uiManager, _lobbyManager, _roomNavigationController);

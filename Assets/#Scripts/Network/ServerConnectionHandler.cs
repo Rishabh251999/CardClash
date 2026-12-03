@@ -11,22 +11,24 @@ namespace CardClash
     internal sealed class ServerConnectionHandler
     {
         private readonly ServerRoomRepository _serverRepo;
-        private readonly PlayerReconnectionService _reconnectService;
         private readonly RoomService _roomService;
         private readonly MatchService _matchService;
+        private readonly QuickMatchService _quickMatchService;
         private readonly ServerMessageHandler _messageHandler;
+        private readonly PlayerReconnectionService _reconnectService;
         private readonly Action _sendRoomList;
 
         private int _playerIndex = 1;
 
         public ServerConnectionHandler(ServerRoomRepository serverRepo, PlayerReconnectionService reconnectService,
-            RoomService roomService, MatchService matchService, ServerMessageHandler messageHandler, Action sendRoomList)
+            RoomService roomService, MatchService matchService, ServerMessageHandler messageHandler, QuickMatchService quickMatchService, Action sendRoomList)
         {
             _serverRepo = serverRepo;
             _reconnectService = reconnectService;
             _roomService = roomService;
             _matchService = matchService;
             _messageHandler = messageHandler;
+            _quickMatchService = quickMatchService;
             _sendRoomList = sendRoomList;
         }
 
@@ -109,6 +111,8 @@ namespace CardClash
             _serverRepo.PlayerRooms.Remove(conn);
             _serverRepo.PlayerInfos.Remove(conn);
             _serverRepo.WaitingConnections.Remove(conn);
+
+            _quickMatchService.LeaveQueue(conn);
 
             _sendRoomList();
 

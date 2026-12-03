@@ -1,5 +1,6 @@
 using Mirror;
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
@@ -21,6 +22,65 @@ namespace CardClash
         }
 
         #region Start Match
+
+        private void BeginMatch(Guid roomCode, NetworkConnectionToClient[] players, RoomInfo roomInfo)
+        {
+            CardGameController matchController = null;
+
+            try
+            {
+                matchController = UnityEngine.Object.Instantiate(_matchControllerPrefab);
+                matchController.GetComponent<NetworkMatch>().matchId = roomCode;
+                NetworkServer.Spawn(matchController.gameObject);
+                _repo.MatchControllers.Add(roomCode, matchController);
+
+                CardDeck deck = new();
+                deck.BuildDeck(_deckRulesSO);
+                _repo.RoomDecks.Add(roomCode, deck);
+
+                foreach (var playerConn in players)
+                {
+                    var player = UnityEngine.Object.Instantiate(NetworkManager.singleton.playerPrefab);
+                    player.GetComponent<NetworkMatch>().matchId = roomCode;
+
+                    if (playerConn.identity != null)
+                        NetworkServer.ReplacePlayerForConnection(playerConn, player, ReplacePlayerOptions.Destroy);
+                    else
+                        NetworkServer.AddPlayerForConnection(playerConn, player);
+
+                    matchController.AddPlayer(playerConn, _repo.PlayerInfos[playerConn]);
+
+                    var info = _repo.PlayerInfos[playerConn];
+                    info.isReady = false;
+                    _repo.PlayerInfos[playerConn] = info;
+
+                    playerConn.Send(new ClientRoomMessage { clientRoomOperation = ClientRoomOperation.Started, roomCode = roomCode });
+                }
+
+                matchController.StartGame(deck, roomInfo.startingCards, roomInfo.allowStacking,
+                    roomInfo.noPowerCardFinish, roomInfo.playSameNumber, roomInfo.maxCardsPerTurn);
+
+                foreach (var playerConn in players)
+                    _repo.PlayerRooms.Remove(playerConn);
+
+                _repo.OpenRooms.Remove(roomCode);
+                _repo.RoomConnections.Remove(roomCode);
+
+                _sendRoomList?.Invoke();
+            }
+            catch (System.Exception)
+            {
+                _repo.MatchControllers.Remove(roomCode);
+                _repo.RoomDecks.Remove(roomCode);
+
+                if (matchController != null)
+                {
+                    matchController.EndMatch();
+                    if (matchController.gameObject != null)
+                        NetworkServer.Destroy(matchController.gameObject);
+                }
+            }
+        }
 
         internal void StartMatch(NetworkConnectionToClient conn)
         {
@@ -70,106 +130,48 @@ namespace CardClash
             }
 
             // Validate required NetworkMatch components before spawning.
-            if (!_matchControllerPrefab.TryGetComponent<NetworkMatch>(
-                    out _))
+            if (!_matchControllerPrefab.TryGetComponent<NetworkMatch>(out _))
             {
                 return;
             }
 
-            if (!NetworkManager.singleton.playerPrefab.TryGetComponent<NetworkMatch>(
-                    out _))
+            if (!NetworkManager.singleton.playerPrefab.TryGetComponent<NetworkMatch>(out _))
             {
                 return;
             }
 
-            CardGameController matchController = null;
+            BeginMatch(roomCode, players, roomInfo);
+        }
 
-            try
+        internal void StartQuickMatch(IReadOnlyList<NetworkConnectionToClient> players, int startingCards, bool allowStacking, 
+            bool noPowerCardFinish, bool playSameNumber)
+        {
+            if (!NetworkServer.active || players is not { Count: > 0 })
+                return;
+
+            var roomCode = Guid.NewGuid();
+
+            var roomInfo = new RoomInfo
             {
-                // Create the match controller.
-                matchController = UnityEngine.Object.Instantiate(
-                    _matchControllerPrefab);
+                roomCode = roomCode,
+                maxPlayers = players.Count,
+                startingCards = startingCards,
+                allowStacking = allowStacking,
+                noPowerCardFinish = noPowerCardFinish,
+                playSameNumber = playSameNumber,
+                maxCardsPerTurn = 1
+            };
 
-                matchController.GetComponent<NetworkMatch>().matchId =
-                    roomCode;
+            _repo.RoomConnections[roomCode] = new HashSet<NetworkConnectionToClient>(players);
 
-                NetworkServer.Spawn(matchController.gameObject);
-
-                _repo.MatchControllers.Add(
-                    roomCode, matchController);
-
-                // Build the deck for this match.
-                CardDeck deck = new();
-                deck.BuildDeck(_deckRulesSO);
-
-                _repo.RoomDecks.Add(roomCode, deck);
-
-                // Create a match player for every connection.
-                foreach (var playerConn in players)
-                {
-                    var player = UnityEngine.Object.Instantiate(NetworkManager.singleton.playerPrefab);
-
-                    player.GetComponent<NetworkMatch>().matchId = roomCode;
-
-                    if (playerConn.identity != null)
-                    {
-                        NetworkServer.ReplacePlayerForConnection(
-                            playerConn,
-                            player,
-                            ReplacePlayerOptions.Destroy);
-                    }
-                    else
-                    {
-                        NetworkServer.AddPlayerForConnection(
-                            playerConn,
-                            player);
-                    }
-
-                    matchController.AddPlayer(
-                        playerConn,
-                        _repo.PlayerInfos[playerConn]);
-
-                    var info = _repo.PlayerInfos[playerConn];
-                    info.isReady = false;
-                    _repo.PlayerInfos[playerConn] = info;
-
-                    playerConn.Send(new ClientRoomMessage
-                    {
-                        clientRoomOperation = ClientRoomOperation.Started,
-                        roomCode = roomCode
-                    });
-                }
-
-                // Start gameplay after registering every player.
-                matchController.StartGame(deck, roomInfo.startingCards, roomInfo.allowStacking, 
-                    roomInfo.noPowerCardFinish, roomInfo.playSameNumber, roomInfo.maxCardsPerTurn);
-
-                // Remove all waiting-room mappings.
-                foreach (var playerConn in players)
-                    _repo.PlayerRooms.Remove(playerConn);
-
-                _repo.OpenRooms.Remove(roomCode);
-                _repo.RoomConnections.Remove(roomCode);
-
-                _sendRoomList?.Invoke();
-            }
-            catch (System.Exception)
+            foreach (var conn in players)
             {
-                // Avoid retaining a partially registered match.
-                _repo.MatchControllers.Remove(roomCode);
-                _repo.RoomDecks.Remove(roomCode);
+                _repo.PlayerRooms[conn] = roomCode;
 
-                if (matchController != null)
-                {
-                    matchController.EndMatch();
-
-                    if (matchController.gameObject != null)
-                        NetworkServer.Destroy(matchController.gameObject);
-                }
-
-                // Do not remove the waiting-room records here:
-                // they may be needed to recover from a failed startup.
+                conn.Send(new ClientRoomMessage { clientRoomOperation = ClientRoomOperation.QuickMatchFound, roomCode = roomCode });
             }
+
+            BeginMatch(roomCode, players as NetworkConnectionToClient[] ?? players.ToArray(), roomInfo);
         }
 
         #endregion
