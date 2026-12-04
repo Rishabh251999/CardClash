@@ -82,7 +82,7 @@ namespace CardClash
 
         private void OnQuickMatchButtonClick()
         {
-            //_uiManager.SetState(ScreenType.Matchmaking);
+            _uiManager.SetState(ScreenType.MatchFound);
 
             NetworkClient.Send(new ServerRoomMessage
             {

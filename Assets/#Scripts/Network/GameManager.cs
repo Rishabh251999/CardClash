@@ -15,11 +15,13 @@ namespace CardClash
         #region Script References
 
         [Header("Script References")]
-        [SerializeField] private LobbyManager _lobbyManager;
-        [SerializeField] private RoomManager _roomManager;
-        [SerializeField] private UIManager _uiManager;
         [SerializeField] private DeckRulesSO _deckRules;
+        [Space(2.5f)]
         [SerializeField] private SettingsSO _settings;
+        [SerializeField] private UIManager _uiManager;
+        [SerializeField] private RoomManager _roomManager;
+        [SerializeField] private LobbyManager _lobbyManager;
+        [SerializeField] private MatchMakingManager _matchMakingManager;
 
         #endregion
 
@@ -69,11 +71,15 @@ namespace CardClash
 
             _serverMessageHandler = new(_serverRepo, _roomService, 
                 _matchService, _quickMatchService, SendRoomList);
+
             _serverConnectionHandler = new(_serverRepo, _reconnectService, _roomService, _matchService,
                 _serverMessageHandler, _quickMatchService, () => SendRoomList());
 
             _roomNavigationController = new(_clientRepo, _uiManager, _lobbyManager);
-            _clientMessageHandler = new(_clientRepo, _roomManager, _uiManager, _lobbyManager, _roomNavigationController);
+
+            _clientMessageHandler = new(_clientRepo, _roomManager, _uiManager, 
+                _lobbyManager, _matchMakingManager, _roomNavigationController);
+
             _clientConnectionHandler = new(_clientRepo, _lobbyManager, _clientMessageHandler, _settings);
         }
 
@@ -91,6 +97,9 @@ namespace CardClash
         #endregion
 
         #region Server Callbacks
+
+        [ServerCallback]
+        private void Update() => _quickMatchService.Tick();
 
         [ServerCallback]
         internal void OnStartServer() => _serverConnectionHandler.OnStartServer();

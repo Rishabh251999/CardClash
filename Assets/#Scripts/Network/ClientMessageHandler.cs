@@ -8,19 +8,21 @@ namespace CardClash
     /// </summary>
     internal sealed class ClientMessageHandler
     {
-        private readonly ClientRoomRepository _clientRepo;
-        private readonly RoomManager _roomManager;
         private readonly UIManager _uiManager;
+        private readonly RoomManager _roomManager;
         private readonly LobbyManager _lobbyManager;
+        private readonly ClientRoomRepository _clientRepo;
+        private readonly MatchMakingManager _matchMakingManager;
         private readonly RoomNavigationController _navigationController;
 
         public ClientMessageHandler(ClientRoomRepository clientRepo, RoomManager roomManager, UIManager uiManager,
-            LobbyManager lobbyManager, RoomNavigationController navigationController)
+            LobbyManager lobbyManager, MatchMakingManager matchMakingManager, RoomNavigationController navigationController)
         {
             _clientRepo = clientRepo;
             _roomManager = roomManager;
             _uiManager = uiManager;
             _lobbyManager = lobbyManager;
+            _matchMakingManager = matchMakingManager;
             _navigationController = navigationController;
         }
 
@@ -63,6 +65,20 @@ namespace CardClash
 
                 case ClientRoomOperation.UpdateRoom:
                     _roomManager.RefreshRoomPlayers(msg.playerInfo, msg.maxPlayers);
+                    break;
+
+                case ClientRoomOperation.QuickMatchQueued:
+                    _matchMakingManager.SetText();
+                    _uiManager.SetState(ScreenType.MatchFound, false);
+                    break;
+
+                case ClientRoomOperation.QuickMatchFound:
+                    _matchMakingManager.RefreshMatchmakingPlayers(msg.playerInfo);
+                    _matchMakingManager.StartCountdown(msg.matchStartTime, msg.matchStartDelay);
+                    break;
+
+                case ClientRoomOperation.QuickMatchCancelled:
+                    _uiManager.SetState(ScreenType.MainScreen, false);
                     break;
 
                 case ClientRoomOperation.Started:

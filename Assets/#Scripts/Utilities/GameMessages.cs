@@ -38,6 +38,8 @@ namespace CardClash
         public bool noPowerCardFinish;
         public bool playSameNumber;
         public int maxCardsPerTurn;
+        public double matchStartTime;
+        public float matchStartDelay;
     }
 
     public struct ClientDeckMessage : NetworkMessage

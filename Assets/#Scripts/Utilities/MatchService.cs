@@ -167,8 +167,6 @@ namespace CardClash
             foreach (var conn in players)
             {
                 _repo.PlayerRooms[conn] = roomCode;
-
-                conn.Send(new ClientRoomMessage { clientRoomOperation = ClientRoomOperation.QuickMatchFound, roomCode = roomCode });
             }
 
             BeginMatch(roomCode, players as NetworkConnectionToClient[] ?? players.ToArray(), roomInfo);

@@ -14,7 +14,6 @@ namespace CardClash
         HouseRules,
         Instructions,
         ConnectionError,
-        Matchmaking,      // NEW - For "FINDING MATCH" screen
         MatchFound,
     }
 
