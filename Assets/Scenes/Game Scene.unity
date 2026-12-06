@@ -8243,7 +8243,7 @@ RectTransform:
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 697822593}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -11153,6 +11153,7 @@ RectTransform:
   m_Children:
   - {fileID: 1054885751}
   - {fileID: 1023249098}
+  - {fileID: 1221322104}
   - {fileID: 518031447}
   - {fileID: 258997312}
   - {fileID: 1647665431}
@@ -11189,10 +11190,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CardClash.MatchMakingManager
   _uiManager: {fileID: 1703332058}
   _playerGUI: {fileID: 6189814817841307793, guid: 89ee22b2ad259de4baf078b07ad031ab, type: 3}
-  _playerList: {fileID: 258997311}
   _cancelButton: {fileID: 1647665432}
   _titleText: {fileID: 1054885752}
   _timerText: {fileID: 518031448}
+  _playerList: {fileID: 258997311}
+  _matchFindingGameObject: {fileID: 1221322103}
+  _matchMakingRingGameObject: {fileID: 1023249097}
+  _matchFindingRotationSpeed: 45
 --- !u!1 &699247184
 GameObject:
   m_ObjectHideFlags: 0
@@ -15177,8 +15181,7 @@ RectTransform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 1221322104}
+  m_Children: []
   m_Father: {fileID: 697822593}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 1}
@@ -16995,11 +16998,11 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1023249098}
+  m_Father: {fileID: 697822593}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 1}
-  m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: 0, y: -149.99997}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 472.31146}
   m_SizeDelta: {x: 175, y: 175}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!114 &1221322105
@@ -23252,7 +23255,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6b0fecffa3f624585964b0d0eb21b18e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Mirror.Transports::kcp2k.KcpTransport
-  port: 7777
+  port: 52694
   DualMode: 1
   NoDelay: 1
   Interval: 10

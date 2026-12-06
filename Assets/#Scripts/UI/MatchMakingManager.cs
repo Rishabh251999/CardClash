@@ -12,11 +12,11 @@ namespace CardClash
 
         private const int RequiredPlayers = 4;
 
-        private const float PopStartScale = 1.6f;
         private const float PopDuration = 0.3f;
+        private const float PopStartScale = 1.6f;
 
-        private const string findingMatchText = "Finding Match";
         private const string matchFoundText = "match found!";
+        private const string findingMatchText = "Finding Match";
 
         #endregion
 
@@ -32,11 +32,26 @@ namespace CardClash
 
         [Header("UI References")]
         [Space(5f)]
-        [SerializeField] private GameObject _playerList;
         [SerializeField] private Button _cancelButton;
         [Space(2.5f)]
         [SerializeField] private TextMeshProUGUI _titleText;
         [SerializeField] private TextMeshProUGUI _timerText;
+
+        #endregion
+
+        #region GameObject References
+
+        [Header("GameObject References")]
+        [Space(5f)]
+        [SerializeField] private GameObject _playerList;
+        [SerializeField] private GameObject _matchFindingGameObject;
+        [SerializeField] private GameObject _matchMakingRingGameObject;
+
+        #endregion
+
+        #region Runtime References
+
+        [SerializeField] private float _matchFindingRotationSpeed = 180f;
 
         #endregion
 
@@ -56,6 +71,15 @@ namespace CardClash
 
         #region Unity Lifecycle
 
+        private void Awake()
+        {
+            if(_matchMakingRingGameObject.activeSelf)
+                _matchMakingRingGameObject.SetActive(true);
+
+            if(_matchFindingGameObject.activeSelf)
+                _matchFindingGameObject.SetActive(true);
+        }
+
         private void Start()
         {
             _cancelButton.AddListenerSafe(OnCancelButtonClicked);
@@ -70,7 +94,16 @@ namespace CardClash
         private void Update()
         {
             if (!_isCountingDown)
+            {
+                // Rotate while searching for a match.
+                if (_matchMakingRingGameObject.activeSelf)
+                {
+                    _matchMakingRingGameObject.transform.Rotate(Vector3.forward,
+                        -_matchFindingRotationSpeed * Time.deltaTime);
+                }
+
                 return;
+            }
 
             var remaining = Mathf.Max(0f, _countdownTimer.RemainingTime);
             var displaySecond = Mathf.CeilToInt(remaining);
@@ -130,6 +163,8 @@ namespace CardClash
             }
 
             _titleText.SetText(matchFoundText);
+            _matchFindingGameObject.SetActive(false);
+            _matchMakingRingGameObject.SetActive(false);
 
             while (_slots.Count < RequiredPlayers)
                 _slots.Add(Instantiate(_playerGUI, _playerList.transform, false));
