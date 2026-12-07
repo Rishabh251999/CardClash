@@ -71,17 +71,31 @@ namespace CardClash
 
         private void OnSettingsButtonClick()
         {
+            AudioManager.Instance.PlaySoundEffect("ui_click");
+
             SettingsIconRotation();
 
             _uiManager.SetState(ScreenType.Settings);
         }
 
-        private void OnJoinRoomButtonClick() => _uiManager.SetState(ScreenType.Lobby);
+        private void OnJoinRoomButtonClick()
+        {
+            AudioManager.Instance.PlaySoundEffect("ui_click");
 
-        private void OnCreateRoomButtonClick() => _uiManager.SetState(ScreenType.RoomInfo);
+            _uiManager.SetState(ScreenType.Lobby);
+        }
+
+        private void OnCreateRoomButtonClick()
+        {
+            AudioManager.Instance.PlaySoundEffect("ui_click");
+
+            _uiManager.SetState(ScreenType.RoomInfo);
+        }
 
         private void OnQuickMatchButtonClick()
         {
+            AudioManager.Instance.PlaySoundEffect("ui_click");
+
             _uiManager.SetState(ScreenType.MatchFound);
 
             NetworkClient.Send(new ServerRoomMessage
