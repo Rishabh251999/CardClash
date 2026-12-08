@@ -133,9 +133,9 @@ namespace CardClash
                 ("GO!", "countdown_go")
             };
 
-            foreach (var step in steps)
+            foreach (var (Text, Sfx) in steps)
             {
-                yield return _controller.StartCoroutine(PlayCountdownStep(step.Text, step.Sfx));
+                yield return _controller.StartCoroutine(PlayCountdownStep(Text, Sfx));
             }
 
             _controller.UIController.SetPanelVisible(_controller.CountdownPanel, false);

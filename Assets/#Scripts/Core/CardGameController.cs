@@ -33,7 +33,7 @@ namespace CardClash
         private readonly Color32 _greenColor = new(47, 224, 138, 255); // #2FE08A
 
         private readonly WaitForSeconds _waitForSeconds0_75 = new(0.75f);
-        private readonly WaitForSeconds _waitForSeconds0_5 = new(0.125f);
+        private readonly WaitForSeconds _waitForSeconds0_125 = new(1.5f);
 
         #endregion
 
@@ -410,7 +410,7 @@ namespace CardClash
         private IEnumerator StartGameSequence(GameCard firstDiscard)
         {
             // Allow SyncDictionary to flush first.
-            yield return _waitForSeconds0_5;
+            yield return _waitForSeconds0_125;
 
             RpcPlayStartCountdown();
 

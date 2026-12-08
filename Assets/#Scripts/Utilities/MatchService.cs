@@ -31,11 +31,14 @@ namespace CardClash
             {
                 matchController = UnityEngine.Object.Instantiate(_matchControllerPrefab);
                 matchController.GetComponent<NetworkMatch>().matchId = roomCode;
+
                 NetworkServer.Spawn(matchController.gameObject);
+
                 _repo.MatchControllers.Add(roomCode, matchController);
 
                 CardDeck deck = new();
                 deck.BuildDeck(_deckRulesSO);
+
                 _repo.RoomDecks.Add(roomCode, deck);
 
                 foreach (var playerConn in players)
@@ -57,8 +60,8 @@ namespace CardClash
                     playerConn.Send(new ClientRoomMessage { clientRoomOperation = ClientRoomOperation.Started, roomCode = roomCode });
                 }
 
-                matchController.StartGame(deck, roomInfo.startingCards, roomInfo.allowStacking,
-                    roomInfo.noPowerCardFinish, roomInfo.playSameNumber, roomInfo.maxCardsPerTurn);
+                matchController.StartGame(deck, roomInfo.startingCards, roomInfo.allowStacking, roomInfo.noPowerCardFinish, 
+                    roomInfo.playSameNumber, roomInfo.maxCardsPerTurn);
 
                 foreach (var playerConn in players)
                     _repo.PlayerRooms.Remove(playerConn);
@@ -68,7 +71,7 @@ namespace CardClash
 
                 _sendRoomList?.Invoke();
             }
-            catch (System.Exception)
+            catch (Exception)
             {
                 _repo.MatchControllers.Remove(roomCode);
                 _repo.RoomDecks.Remove(roomCode);
@@ -76,6 +79,7 @@ namespace CardClash
                 if (matchController != null)
                 {
                     matchController.EndMatch();
+
                     if (matchController.gameObject != null)
                         NetworkServer.Destroy(matchController.gameObject);
                 }
@@ -95,36 +99,28 @@ namespace CardClash
             if (!_repo.PlayerRooms.TryGetValue(conn, out var roomCode))
                 return;
 
-            if (!_repo.OpenRooms.TryGetValue(roomCode, out var roomInfo) ||
-                !_repo.RoomConnections.TryGetValue(
-                    roomCode, out var connections))
+            if (!_repo.OpenRooms.TryGetValue(roomCode, out var roomInfo) || 
+                !_repo.RoomConnections.TryGetValue(roomCode, out var connections))
                 return;
 
             var players = connections.ToArray();
 
             // Validate room state before spawning network objects.
-            if (players.Length < 2 ||
-                players.Length > roomInfo.maxPlayers)
+            if (players.Length < 2 || players.Length > roomInfo.maxPlayers)
                 return;
 
-            if (players.Any(player =>
-                    player == null ||
-                    !_repo.PlayerInfos.TryGetValue(
-                        player, out var info) ||
-                    info.roomCode != roomCode))
+            if (players.Any(player => player == null || 
+            !_repo.PlayerInfos.TryGetValue(player, out var info) || info.roomCode != roomCode))
             {
                 return;
             }
 
-            if (players.Any(player =>
-                    !_repo.PlayerInfos[player].isReady))
+            if (players.Any(player => !_repo.PlayerInfos[player].isReady))
             {
                 return;
             }
 
-            if (_matchControllerPrefab == null ||
-                NetworkManager.singleton == null ||
-                NetworkManager.singleton.playerPrefab == null)
+            if (_matchControllerPrefab == null || NetworkManager.singleton == null || NetworkManager.singleton.playerPrefab == null)
             {
                 return;
             }

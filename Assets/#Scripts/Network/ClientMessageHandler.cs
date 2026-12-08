@@ -1,3 +1,4 @@
+using DG.Tweening;
 using Mirror;
 
 namespace CardClash
@@ -68,20 +69,33 @@ namespace CardClash
                     break;
 
                 case ClientRoomOperation.QuickMatchQueued:
+                    AudioManager.Instance.StopLoopingEffect();
                     _matchMakingManager.SetText();
                     _uiManager.SetState(ScreenType.MatchFound, false);
+
+                    DOVirtual.DelayedCall(0.25f, () =>
+                    {
+                        AudioManager.Instance.PlayLoopingEffect("quickmatch_searching_loop");
+                    });
+
                     break;
 
                 case ClientRoomOperation.QuickMatchFound:
+                    AudioManager.Instance.StopLoopingEffect();
+                    AudioManager.Instance.PlaySoundEffect("match_found_success");
                     _matchMakingManager.RefreshMatchmakingPlayers(msg.playerInfo);
                     _matchMakingManager.StartCountdown(msg.matchStartTime, msg.matchStartDelay);
                     break;
 
                 case ClientRoomOperation.QuickMatchCancelled:
+                    AudioManager.Instance.StopLoopingEffect();
+                    AudioManager.Instance.PlaySoundEffect("quickmatch_cancel");
                     _uiManager.SetState(ScreenType.MainScreen, false);
                     break;
 
                 case ClientRoomOperation.Started:
+                    AudioManager.Instance.StopLoopingEffect();
+                    AudioManager.Instance.PlaySoundEffect("match_connecting");
                     _uiManager.SetState(ScreenType.Game, false);
                     break;
 

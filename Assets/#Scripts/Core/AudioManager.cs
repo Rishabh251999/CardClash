@@ -7,9 +7,6 @@ namespace CardClash
     [RequireComponent(typeof(AudioSource))]
     public class AudioManager : MonoBehaviour
     {
-        private const string MusicKey = "Music";
-        private const string SoundKey = "SoundEffect";
-
         private const string MusicResourcesFolder = "Music";
         private const string SfxResourcesFolder = "Sound Effects";
 
@@ -19,6 +16,7 @@ namespace CardClash
 
         [Header("Sources")]
         [SerializeField] private AudioSource _sfxSource;
+        [SerializeField] private AudioSource _loopSfxSource;
 
         private AudioSource _musicSource;
         private Dictionary<string, AudioClip> _sfxLookup;
@@ -128,8 +126,30 @@ namespace CardClash
             if (!_sfxEnabled || _sfxSource == null || _sfxLookup == null || string.IsNullOrEmpty(soundName))
                 return;
 
+            Debug.Log($"Playing sound effect: {soundName}");
+
             if (_sfxLookup.TryGetValue(soundName, out var clip))
                 _sfxSource.PlayOneShot(clip);
+        }
+
+        public void PlayLoopingEffect(string soundName)
+        {
+            if (!_sfxEnabled || _loopSfxSource == null || _sfxLookup == null || string.IsNullOrEmpty(soundName))
+                return;
+
+            Debug.Log($"Playing looping effect: {soundName}");
+
+            if (_sfxLookup.TryGetValue(soundName, out var clip))
+            {
+                _loopSfxSource.clip = clip;
+                _loopSfxSource.Play();
+            }
+        }
+
+        public void StopLoopingEffect()
+        {
+            if (_loopSfxSource != null && _loopSfxSource.isPlaying)
+                _loopSfxSource.Stop();
         }
     }
 }

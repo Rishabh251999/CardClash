@@ -92,8 +92,6 @@ namespace CardClash
 
             conn.Send(new ClientRoomMessage { clientRoomOperation = ClientRoomOperation.QuickMatchQueued });
 
-            Debug.Log($"Player {conn.connectionId} joined Quick Match queue. Queue size: {_queue.Count}");
-
             // Try to start a new grouping batch if none exists
             TryStartNewBatch();
         }
@@ -157,9 +155,6 @@ namespace CardClash
                 // Verify we still have 4 players (disconnect protection)
                 if (pending.Players.Count != RequiredPlayers)
                 {
-                    Debug.Log($"Quick Match group has {pending.Players.Count} players " +
-                        $"(expected {RequiredPlayers}). Requeuing survivors.");
-
                     foreach (var conn in pending.Players)
                         JoinQueue(conn);
                     continue;
@@ -193,7 +188,6 @@ namespace CardClash
                     var players = batch.Players.Select(e => e.Connection).ToList();
                     _groupingBatches.RemoveAt(i);
 
-                    Debug.Log($"Collected 4 players. Forming match immediately.");
                     FormMatch(players);
                     continue;
                 }
@@ -208,15 +202,10 @@ namespace CardClash
                     {
                         // Form match with exactly 4 players
                         var players = batch.Players.Select(e => e.Connection).ToList();
-                        Debug.Log($"Grouping timeout: Forming match with {players.Count} players.");
                         FormMatch(players);
                     }
                     else
                     {
-                        // Insufficient players - requeue for next batch
-                        Debug.Log($"Grouping timeout: Only {batch.Players.Count} players " +
-                            $"(need {RequiredPlayers}). Requeuing for next batch...");
-
                         foreach (var entry in batch.Players)
                             JoinQueue(entry.Connection);
                     }
@@ -246,9 +235,6 @@ namespace CardClash
 
             _groupingBatches.Add(batch);
             _queue.Clear();
-
-            Debug.Log($"Started grouping batch with {batch.Players.Count} player(s). " +
-                $"Waiting {TimedGroupingWaitTime}s to collect {RequiredPlayers} players...");
         }
 
         /// <summary>
