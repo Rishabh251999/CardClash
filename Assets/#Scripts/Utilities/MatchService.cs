@@ -23,7 +23,15 @@ namespace CardClash
 
         #region Start Match
 
-        private void BeginMatch(Guid roomCode, NetworkConnectionToClient[] players, RoomInfo roomInfo)
+        internal void StartGameLoading(NetworkConnectionToClient conn)
+        {
+            conn.Send(new ClientRoomMessage
+            {
+                clientRoomOperation = ClientRoomOperation.GameLoaded,
+            });
+        }
+
+        private void BeginMatch(Guid roomCode, IReadOnlyList<NetworkConnectionToClient> players, RoomInfo roomInfo)
         {
             CardGameController matchController = null;
 
@@ -165,7 +173,7 @@ namespace CardClash
                 _repo.PlayerRooms[conn] = roomCode;
             }
 
-            BeginMatch(roomCode, players as NetworkConnectionToClient[] ?? players.ToArray(), roomInfo);
+            BeginMatch(roomCode, players, roomInfo);
         }
 
         #endregion

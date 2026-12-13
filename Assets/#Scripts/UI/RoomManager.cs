@@ -114,7 +114,7 @@ namespace CardClash
 
             NetworkClient.Send(new ServerRoomMessage
             {
-                serverRoomOperation = ServerRoomOperation.Start,
+                serverRoomOperation = ServerRoomOperation.GameLoading,
             });
         }
 

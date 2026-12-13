@@ -123,7 +123,8 @@ namespace CardClash
 
         private IEnumerator StartCountdownRoutine()
         {
-            _controller.UIController.SetPanelVisible(_controller.CountdownPanel, true);
+            if (_controller.CountdownPanel.transform is RectTransform { localScale: { x: 0f, y: 0f, z: 0f } })
+                _controller.UIController.SetPanelVisible(_controller.CountdownPanel, true);
 
             (string Text, string Sfx)[] steps =
             {

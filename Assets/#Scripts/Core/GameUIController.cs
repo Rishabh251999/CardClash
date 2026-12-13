@@ -46,7 +46,7 @@ namespace CardClash
             _controller.YellowColorButton.AddListenerSafe(OnYellowColorClicked);
 
             SetPanelVisible(_controller.PausePanel, false);
-            SetPanelVisible(_controller.CountdownPanel, false);
+            //SetPanelVisible(_controller.CountdownPanel, false);
             SetPanelVisible(_controller.ColorPickerPanel, false);
         }
 

@@ -15,6 +15,7 @@ namespace CardClash
         Instructions,
         ConnectionError,
         MatchFound,
+        GameLoading
     }
 
     public enum NotificationType
@@ -49,6 +50,7 @@ namespace CardClash
         Join,
         Leave,
         List,
+        GameLoading,
         Start,
         Ready,
         Cancel,
@@ -76,6 +78,7 @@ namespace CardClash
         Cancelled,
         UpdateRoom,
         ListUpdated,
+        GameLoaded,
         Started,
         MatchEndedByOwner, 
         MatchEndedByTimeout,

@@ -45,13 +45,6 @@ namespace CardClash
         [Space(5f)]
         [SerializeField] private GameObject _playerList;
         [SerializeField] private GameObject _matchFindingGameObject;
-        [SerializeField] private GameObject _matchMakingRingGameObject;
-
-        #endregion
-
-        #region Runtime References
-
-        [SerializeField] private float _matchFindingRotationSpeed = 180f;
 
         #endregion
 
@@ -73,9 +66,6 @@ namespace CardClash
 
         private void Awake()
         {
-            if(_matchMakingRingGameObject.activeSelf)
-                _matchMakingRingGameObject.SetActive(true);
-
             if(_matchFindingGameObject.activeSelf)
                 _matchFindingGameObject.SetActive(true);
         }
@@ -95,13 +85,6 @@ namespace CardClash
         {
             if (!_isCountingDown)
             {
-                // Rotate while searching for a match.
-                if (_matchMakingRingGameObject.activeSelf)
-                {
-                    _matchMakingRingGameObject.transform.Rotate(Vector3.forward,
-                        -_matchFindingRotationSpeed * Time.deltaTime);
-                }
-
                 return;
             }
 
@@ -164,7 +147,6 @@ namespace CardClash
 
             _titleText.SetText(matchFoundText);
             _matchFindingGameObject.SetActive(false);
-            _matchMakingRingGameObject.SetActive(false);
 
             while (_slots.Count < RequiredPlayers)
                 _slots.Add(Instantiate(_playerGUI, _playerList.transform, false));

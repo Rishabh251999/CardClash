@@ -63,6 +63,10 @@ namespace CardClash
                     _quickMatchService.LeaveQueue(conn);
                     break;
 
+                case ServerRoomOperation.GameLoading:
+                    _matchService.StartGameLoading(conn);
+                    break;
+
                 case ServerRoomOperation.Start:
                     _matchService.StartMatch(conn);
                     break;

@@ -93,9 +93,14 @@ namespace CardClash
                     _uiManager.SetState(ScreenType.MainScreen, false);
                     break;
 
-                case ClientRoomOperation.Started:
+                case ClientRoomOperation.GameLoaded:
                     AudioManager.Instance.StopLoopingEffect();
                     AudioManager.Instance.PlaySoundEffect("match_connecting");
+                    _uiManager.SetState(ScreenType.GameLoading, false);
+                    break;
+
+                case ClientRoomOperation.Started:
+                    AudioManager.Instance.StopLoopingEffect();
                     _uiManager.SetState(ScreenType.Game, false);
                     break;
 
