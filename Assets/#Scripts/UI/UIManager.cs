@@ -30,6 +30,8 @@ namespace CardClash
 
         #region Runtime State
 
+        [SerializeField] private float _screenChangeDelay = 0.3f;
+
         public ScreenType ScreenType { get; private set; }
         public ScreenType PreviousScreenType { get; private set; }
 
@@ -53,23 +55,31 @@ namespace CardClash
 
             if (hasSavedUserName)
             {
-                SetState(ScreenType.Loading, false);
+                SetState(ScreenType.Loading);
             }
 
             else
             {
-                SetState(ScreenType.Login, false);
+                SetState(ScreenType.Login);
             }
         }
 
         #endregion
 
-        public void SetState(ScreenType state, bool instant = false)
+        public void SetState(ScreenType state)
         {
             if (ScreenType != state)
                 PreviousScreenType = ScreenType;
 
             ScreenType = state;
+
+            StartCoroutine(ChangeStateRoutine(state));      
+        }
+
+        private IEnumerator ChangeStateRoutine(ScreenType state)
+        {
+            if (_screenChangeDelay > 0f)
+                yield return new WaitForSeconds(_screenChangeDelay);
 
             foreach (var entry in _panels)
             {
@@ -77,24 +87,11 @@ namespace CardClash
                     continue;
 
                 var visible = entry.ScreenType == state;
-
-                if (instant)
-                {
-                    StopExistingFade(entry.CanvasGroup);
-                    ApplyImmediate(entry.CanvasGroup, visible);
-
-                    if (visible)
-                        OnScreenOpened?.Invoke(entry.ScreenType);
-
-                    continue;
-                }
-
                 StopExistingFade(entry.CanvasGroup);
 
-                if (visible)
-                    _activeFades[entry.CanvasGroup] = StartCoroutine(FadeInDelayed(entry.CanvasGroup, entry.ScreenType));
-                else
-                    _activeFades[entry.CanvasGroup] = StartCoroutine(FadeCanvasGroup(entry.CanvasGroup, false));
+                _activeFades[entry.CanvasGroup] = visible
+                    ? StartCoroutine(FadeInDelayed(entry.CanvasGroup, entry.ScreenType))
+                    : StartCoroutine(FadeCanvasGroup(entry.CanvasGroup, false));
             }
 
             OnStateChanged?.Invoke(state);
@@ -104,14 +101,6 @@ namespace CardClash
         {
             if (_activeFades.TryGetValue(group, out var running) && running != null)
                 StopCoroutine(running);
-        }
-
-        private void ApplyImmediate(CanvasGroup group, bool visible)
-        {
-            group.alpha = visible ? 1f : 0f;
-            group.interactable = visible;
-            group.blocksRaycasts = visible;
-            group.transform.localScale = visible ? Vector3.one : Vector3.one * _hiddenScale;
         }
 
         private IEnumerator FadeInDelayed(CanvasGroup group, ScreenType screenType)

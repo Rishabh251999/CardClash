@@ -228,7 +228,7 @@ namespace CardClash
         private void HandleLoadingBarComplete()
         {
             _loadingManager.OnLoadingComplete -= HandleLoadingBarComplete;
-            _uiManager.SetState(ScreenType.MainScreen, false);
+            _uiManager.SetState(ScreenType.MainScreen);
         }
 
         /// <summary>
@@ -284,7 +284,7 @@ namespace CardClash
             _gameManager.OnClientDisconnect();
 
             _uiManager.enabled = true;
-            _uiManager.SetState(ScreenType.ConnectionError, instant: true);
+            _uiManager.SetState(ScreenType.ConnectionError);
 
             _connectionErrorManager.ShowError(errorType);
         }

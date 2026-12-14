@@ -226,7 +226,7 @@ namespace CardClash
 
         private void OnBackButtonClick()
         {
-            _uiManager.SetState(ScreenType.MainScreen, false);
+            _uiManager.SetState(ScreenType.MainScreen);
         }
 
         private void OnSaveButtonClick()
@@ -277,7 +277,7 @@ namespace CardClash
             }
         }
 
-        private void OnInstructionsButtonClick() => _uiManager.SetState(ScreenType.Instructions, false);
+        private void OnInstructionsButtonClick() => _uiManager.SetState(ScreenType.Instructions);
 
         #endregion
     }

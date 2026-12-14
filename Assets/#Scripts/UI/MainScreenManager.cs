@@ -88,8 +88,6 @@ namespace CardClash
 
         private void OnQuickMatchButtonClick()
         {
-            _uiManager.SetState(ScreenType.MatchFound);
-
             NetworkClient.Send(new ServerRoomMessage
             {
                 serverRoomOperation = ServerRoomOperation.QuickMatchJoin

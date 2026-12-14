@@ -1,4 +1,6 @@
+using DG.Tweening;
 using Mirror;
+using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -14,9 +16,12 @@ namespace CardClash
 
         private const float PopDuration = 0.3f;
         private const float PopStartScale = 1.6f;
+        private const float RotationSpeed = 45f;
 
         private const string matchFoundText = "match found!";
         private const string findingMatchText = "Finding Match";
+
+        private const float CanvasFadeDuration = 0.5f;
 
         #endregion
 
@@ -36,6 +41,9 @@ namespace CardClash
         [Space(2.5f)]
         [SerializeField] private TextMeshProUGUI _titleText;
         [SerializeField] private TextMeshProUGUI _timerText;
+        [Space(2.5f)]
+        [SerializeField] private CanvasGroup _findingMatch;
+        [SerializeField] private CanvasGroup _matchFound;
 
         #endregion
 
@@ -43,20 +51,24 @@ namespace CardClash
 
         [Header("GameObject References")]
         [Space(5f)]
+        [SerializeField] private GameObject _ring;
         [SerializeField] private GameObject _playerList;
-        [SerializeField] private GameObject _matchFindingGameObject;
 
         #endregion
 
         #region Runtime State
 
         private bool _isCountingDown;
+        private bool _isSearching;
 
         private int _lastDisplayedSecond = -1;
 
         private float _popElapsed;
 
         private NetworkTimer _countdownTimer;
+
+        private Coroutine _findingMatchFadeRoutine;
+        private Coroutine _matchFoundFadeRoutine;
 
         private readonly List<MatchMakingPlayerGUI> _slots = new();
 
@@ -66,8 +78,8 @@ namespace CardClash
 
         private void Awake()
         {
-            if(_matchFindingGameObject.activeSelf)
-                _matchFindingGameObject.SetActive(true);
+            ApplyCanvasGroupImmediate(_findingMatch, true);
+            ApplyCanvasGroupImmediate(_matchFound, false);
         }
 
         private void Start()
@@ -83,10 +95,11 @@ namespace CardClash
         [ClientCallback]
         private void Update()
         {
+            if (_isSearching)
+                _ring.transform.Rotate(0f, 0f, -RotationSpeed * Time.deltaTime);
+
             if (!_isCountingDown)
-            {
                 return;
-            }
 
             var remaining = Mathf.Max(0f, _countdownTimer.RemainingTime);
             var displaySecond = Mathf.CeilToInt(remaining);
@@ -120,6 +133,46 @@ namespace CardClash
             });
         }
 
+        private void ApplyCanvasGroupImmediate(CanvasGroup canvasGroup, bool isVisible)
+        {
+            canvasGroup.alpha = isVisible ? 1f : 0f;
+            canvasGroup.interactable = isVisible;
+            canvasGroup.blocksRaycasts = isVisible;
+        }
+
+        private void FadeCanvasGroupTo(CanvasGroup canvasGroup, bool isVisible, ref Coroutine routine)
+        {
+            if (routine != null)
+                StopCoroutine(routine);
+
+            routine = StartCoroutine(FadeCanvasGroupRoutine(canvasGroup, isVisible));
+        }
+
+        private IEnumerator FadeCanvasGroupRoutine(CanvasGroup canvasGroup, bool isVisible)
+        {
+            var startAlpha = canvasGroup.alpha;
+            var targetAlpha = isVisible ? 1f : 0f;
+
+            if (isVisible)
+                canvasGroup.blocksRaycasts = true;
+            else
+                canvasGroup.interactable = false;
+
+            var elapsed = 0f;
+
+            while (elapsed < CanvasFadeDuration)
+            {
+                elapsed += Time.deltaTime;
+                canvasGroup.alpha = Mathf.Lerp(startAlpha, targetAlpha, Mathf.Clamp01(elapsed / CanvasFadeDuration));
+
+                yield return null;
+            }
+
+            canvasGroup.alpha = targetAlpha;
+            canvasGroup.interactable = isVisible;
+            canvasGroup.blocksRaycasts = isVisible;
+        }
+
         #endregion
 
         #region Client Methods
@@ -134,7 +187,14 @@ namespace CardClash
         }
 
         [ClientCallback]
-        internal void SetText() => _titleText.SetText(findingMatchText);
+        internal void SetText()
+        {
+            _titleText.SetText(findingMatchText);
+            FadeCanvasGroupTo(_findingMatch, true, ref _findingMatchFadeRoutine);
+            FadeCanvasGroupTo(_matchFound, false, ref _matchFoundFadeRoutine);
+
+            _isSearching = true;
+        }
 
 
         [ClientCallback]
@@ -146,7 +206,10 @@ namespace CardClash
             }
 
             _titleText.SetText(matchFoundText);
-            _matchFindingGameObject.SetActive(false);
+            _isSearching = false;
+
+            FadeCanvasGroupTo(_findingMatch, false, ref _findingMatchFadeRoutine);
+            FadeCanvasGroupTo(_matchFound, true, ref _matchFoundFadeRoutine);
 
             while (_slots.Count < RequiredPlayers)
                 _slots.Add(Instantiate(_playerGUI, _playerList.transform, false));

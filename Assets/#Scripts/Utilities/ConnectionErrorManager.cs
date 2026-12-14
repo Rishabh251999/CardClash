@@ -154,7 +154,7 @@ namespace CardClash
                     _retryButton.interactable = true;
 
                     // Client reconnected successfully - skip the loading screen entirely and go straight to the lobby.
-                    _uiManager.SetState(ScreenType.Lobby, false);
+                    _uiManager.SetState(ScreenType.MainScreen);
 
                     yield break;
                 }

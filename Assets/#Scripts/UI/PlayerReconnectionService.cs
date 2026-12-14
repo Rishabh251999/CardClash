@@ -58,7 +58,8 @@ namespace CardClash
         {
             yield return new WaitForSeconds(RoomReconnectGraceSeconds);
 
-            if (_repo.DisconnectedRoomPlayers.TryGetValue(sessionId, out var entry) && entry.roomCode == roomCode)
+            if (_repo.DisconnectedRoomPlayers.TryGetValue(sessionId, out var entry) && 
+                entry.roomCode == roomCode)
             {
                 _repo.DisconnectedRoomPlayers.Remove(sessionId);
                 // Player never reconnected in time -> remove from room now

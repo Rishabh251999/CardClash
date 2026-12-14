@@ -19,7 +19,7 @@ namespace CardClash
         {
             if (HasNetworkConnection()) return true;
 
-            _uiManager.SetState(ScreenType.ConnectionError, true);
+            _uiManager.SetState(ScreenType.ConnectionError);
             _connectionErrorManager.ShowError(ConnectionErrorType.NoInternet);
 
             return false;

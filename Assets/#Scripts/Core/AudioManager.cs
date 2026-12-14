@@ -126,8 +126,6 @@ namespace CardClash
             if (!_sfxEnabled || _sfxSource == null || _sfxLookup == null || string.IsNullOrEmpty(soundName))
                 return;
 
-            Debug.Log($"Playing sound effect: {soundName}");
-
             if (_sfxLookup.TryGetValue(soundName, out var clip))
                 _sfxSource.PlayOneShot(clip);
         }
@@ -136,8 +134,6 @@ namespace CardClash
         {
             if (!_sfxEnabled || _loopSfxSource == null || _sfxLookup == null || string.IsNullOrEmpty(soundName))
                 return;
-
-            Debug.Log($"Playing looping effect: {soundName}");
 
             if (_sfxLookup.TryGetValue(soundName, out var clip))
             {

@@ -133,7 +133,7 @@ namespace CardClash
 
         private void OnBackButtonClicked()
         {
-            _uiManager.SetState(ScreenType.MainScreen, false);
+            _uiManager.SetState(ScreenType.MainScreen);
         }
 
         private void OnCreateButtonClicked()
@@ -158,7 +158,7 @@ namespace CardClash
             _transform.DORotate(new Vector3(_transform.eulerAngles.x, _transform.eulerAngles.y, 
                 _transform.eulerAngles.z - 90f), 0.25f).SetEase(Ease.InOutSine);
 
-            _uiManager.SetState(ScreenType.HouseRules, false);
+            _uiManager.SetState(ScreenType.HouseRules);
         }
 
         private void UpdateRulesVisibility()

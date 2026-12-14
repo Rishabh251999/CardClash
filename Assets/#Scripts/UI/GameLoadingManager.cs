@@ -1,4 +1,5 @@
 
+using DG.Tweening;
 using Mirror;
 using System.Collections;
 using TMPro;
@@ -104,7 +105,8 @@ namespace CardClash
             }
 
             _loadingCoroutine = null;
-            StartGame();
+
+            DOVirtual.DelayedCall(0.25f, StartGame);
         }
 
         private void StartGame()

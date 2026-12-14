@@ -44,7 +44,7 @@ namespace CardClash
         {
             _clientRepo.SetRoom(roomId, true);
 
-            _uiManager.SetState(ScreenType.Room, false);
+            _uiManager.SetState(ScreenType.Room);
         }
 
         [ClientCallback]
@@ -53,7 +53,7 @@ namespace CardClash
             _clientRepo.SetRoom(roomId, false);
             _clientRepo.ClearSelectedRoom();
 
-            _uiManager.SetState(ScreenType.Room, false);
+            _uiManager.SetState(ScreenType.Room);
         }
 
         internal void OnRoomLeft()
@@ -67,7 +67,7 @@ namespace CardClash
 
             _clientRepo.ClearRoom();
 
-            _uiManager.SetState(ScreenType.Lobby, false);
+            _uiManager.SetState(ScreenType.MainScreen);
 
             _lobbyManager.UpdateRoomList(_clientRepo.OpenRooms);
 

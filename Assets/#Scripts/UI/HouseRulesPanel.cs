@@ -165,7 +165,7 @@ namespace CardClash
 
         private void OnBackButtonClicked()
         {
-            _uiManager.SetState(ScreenType.RoomInfo, false);
+            _uiManager.SetState(ScreenType.RoomInfo);
         }
 
 

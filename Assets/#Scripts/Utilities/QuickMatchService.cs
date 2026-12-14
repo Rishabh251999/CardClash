@@ -15,10 +15,9 @@ namespace CardClash
     internal sealed class QuickMatchService
     {
         private const int RequiredPlayers = 4;
-        private const int MaximumPlayers = 4;
         private const int StartingCards = 10;
         private const float MatchStartDelay = 5f;
-        private const float TimedGroupingWaitTime = 15f;
+        private const float TimedGroupingWaitTime = 10f;
 
         private const bool AllowStacking = false;
         private const bool PlaySameNumber = false;
@@ -144,7 +143,7 @@ namespace CardClash
             for (var i = _pendingMatches.Count - 1; i >= 0; i--)
             {
                 var pending = _pendingMatches[i];
-                var timer = new NetworkTimer(pending.StartTime, MatchStartDelay);
+                var timer = new NetworkTimer(pending.StartTime, MatchStartDelay + 0.25f);
 
                 if (!timer.HasExpired)
                     continue;
