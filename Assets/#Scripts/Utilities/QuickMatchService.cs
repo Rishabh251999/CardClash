@@ -89,7 +89,10 @@ namespace CardClash
 
             _queue.Add(entry);
 
-            conn.Send(new ClientRoomMessage { clientRoomOperation = ClientRoomOperation.QuickMatchQueued });
+            conn.SendWithQuality(new ClientRoomMessage 
+            { 
+                clientRoomOperation = ClientRoomOperation.QuickMatchQueued 
+            });
 
             // Try to start a new grouping batch if none exists
             TryStartNewBatch();

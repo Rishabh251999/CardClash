@@ -28,18 +28,29 @@ namespace CardClash
 
     public struct ClientRoomMessage : NetworkMessage
     {
-        public ClientRoomOperation clientRoomOperation;
-        public Guid roomCode;
         public string errorMessage;
+
         public int maxPlayers;
-        public RoomInfo[] roomInfo;
-        public PlayerRoomInfo[] playerInfo;
-        public bool allowStacking;
-        public bool noPowerCardFinish;
-        public bool playSameNumber;
         public int maxCardsPerTurn;
+
+        public double rtt;
         public double matchStartTime;
+
         public float matchStartDelay;
+
+        public bool allowStacking;
+        public bool playSameNumber;
+        public bool noPowerCardFinish;
+
+        public Guid roomCode;
+
+        public RoomInfo[] roomInfo;
+
+        public PlayerRoomInfo[] playerInfo;
+
+        public NetworkQuality connectionQuality;
+
+        public ClientRoomOperation clientRoomOperation;
     }
 
     public struct ClientDeckMessage : NetworkMessage

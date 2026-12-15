@@ -25,7 +25,7 @@ namespace CardClash
 
         internal void StartGameLoading(NetworkConnectionToClient conn)
         {
-            conn.Send(new ClientRoomMessage
+            conn.SendWithQuality(new ClientRoomMessage
             {
                 clientRoomOperation = ClientRoomOperation.GameLoaded,
             });
@@ -65,7 +65,11 @@ namespace CardClash
                     info.isReady = false;
                     _repo.PlayerInfos[playerConn] = info;
 
-                    playerConn.Send(new ClientRoomMessage { clientRoomOperation = ClientRoomOperation.Started, roomCode = roomCode });
+                    playerConn.SendWithQuality(new ClientRoomMessage 
+                    { 
+                        clientRoomOperation = ClientRoomOperation.Started, 
+                        roomCode = roomCode 
+                    });
                 }
 
                 matchController.StartGame(deck, roomInfo.startingCards, roomInfo.allowStacking, roomInfo.noPowerCardFinish, 

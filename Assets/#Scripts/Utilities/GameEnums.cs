@@ -27,12 +27,11 @@ namespace CardClash
         LastCard
     }
 
-    public enum HouseRulePreset
+    public enum NetworkQuality
     {
-        Classic,
-        Fast,
-        Chaos,
-        Custom
+        Good,
+        Fair,
+        Poor
     }
 
     public enum ConnectionErrorType

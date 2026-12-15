@@ -10,7 +10,6 @@ namespace CardClash
     {
         #region Constants/Readonly
 
-        private const int DefaultCardsPerTurn = 1;
         private const int MinCardsPerTurn = 2;
         private const int MaxCardsPerTurn = 4;
 

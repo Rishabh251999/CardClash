@@ -43,6 +43,7 @@ namespace CardClash
         private Button _cancelButton;
 
         private CanvasGroup _houseRulesCanvasGroup;
+        private CanvasGroup _startButtonCanvasGroup;
 
         #endregion
 
@@ -86,6 +87,7 @@ namespace CardClash
             _leaveButton = _leaveGameObject.GetComponent<Button>();
 
             _houseRulesCanvasGroup = _houseRulesGameObject.GetComponent<CanvasGroup>();
+            _startButtonCanvasGroup = _startButtonGameObject.GetComponent<CanvasGroup>();
 
             _stackDrawCardsAnimator = new(this, _houseRules._stackDrawCardsToggle, _houseRules._onSprite, _houseRules._offSprite);
             _noPowerCardFinishAnimator = new(this, _houseRules._noPowerCardFinishToggle, _houseRules._onSprite, _houseRules._offSprite);
@@ -272,7 +274,11 @@ namespace CardClash
                 }
             }
 
-            _startButton.interactable = everyoneReady && _owner && count == maxPlayers;
+            var readyButtonState = everyoneReady && _owner && count == maxPlayers;
+
+            _startButton.interactable = readyButtonState;
+            _startButtonCanvasGroup.alpha = readyButtonState ? 1f : 0.5f;
+
             _playerCountText.SetText("{0} / {1}", (float)count, (float)maxPlayers);
 
 

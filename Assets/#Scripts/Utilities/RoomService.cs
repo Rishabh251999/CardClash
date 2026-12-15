@@ -60,15 +60,7 @@ namespace CardClash
 
             var players = GetRoomPlayers(roomCode);
 
-            conn.Send(new ClientRoomMessage
-            {
-                clientRoomOperation = ClientRoomOperation.Created,
-                roomCode = roomCode,
-                playerInfo = players,
-                maxPlayers = maxPlayers
-            });
-
-            conn.Send(new ClientRoomMessage
+            conn.SendWithQuality(new ClientRoomMessage
             {
                 clientRoomOperation = ClientRoomOperation.Created,
                 roomCode = roomCode,
@@ -126,7 +118,7 @@ namespace CardClash
 
             var players = GetRoomPlayers(roomCode);
 
-            conn.Send(new ClientRoomMessage
+            conn.SendWithQuality(new ClientRoomMessage
             {
                 clientRoomOperation = ClientRoomOperation.Joined,
                 roomCode = roomCode,
