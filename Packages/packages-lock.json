@@ -1,14 +1,5 @@
 {
   "dependencies": {
-    "com.edgegap.unity-sdk": {
-      "version": "https://github.com/edgegap/sdk-unity-sessions-matchmaker-server-browser.git",
-      "depth": 0,
-      "source": "git",
-      "dependencies": {
-        "com.unity.nuget.newtonsoft-json": "3.2.2"
-      },
-      "hash": "c0dfbb5da6d57d618672b1f5bf66eadcf7b6925f"
-    },
     "com.unity.2d.animation": {
       "version": "16.0.1",
       "depth": 0,

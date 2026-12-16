@@ -16,7 +16,7 @@ namespace CardClash
 
         private const float PopDuration = 0.3f;
         private const float PopStartScale = 1.6f;
-        private const float RotationSpeed = 45f;
+        private const float RotationSpeed = 60f;
 
         private const string matchFoundText = "match found!";
         private const string findingMatchText = "Finding Match";
@@ -51,8 +51,16 @@ namespace CardClash
 
         [Header("GameObject References")]
         [Space(5f)]
-        [SerializeField] private GameObject _ring;
         [SerializeField] private GameObject _playerList;
+
+        #endregion
+
+        #region Transform References
+
+        [Header("Transform References")]
+
+        [Space(5f)]
+        [SerializeField] private Transform _ring;
 
         #endregion
 
@@ -96,7 +104,7 @@ namespace CardClash
         private void Update()
         {
             if (_isSearching)
-                _ring.transform.Rotate(0f, 0f, -RotationSpeed * Time.deltaTime);
+                _ring.Rotate(0f, 0f, -RotationSpeed * Time.deltaTime);
 
             if (!_isCountingDown)
                 return;
