@@ -11,7 +11,6 @@
   <Project Path="Unity.ShaderGraph.Editor.csproj" />
   <Project Path="Unity.Services.Authentication.PlayerAccounts.csproj" />
   <Project Path="Unity.RenderPipelines.Core.Runtime.csproj" />
-  <Project Path="Unity.VisualScripting.Flow.csproj" />
   <Project Path="Unity.Timeline.Editor.csproj" />
   <Project Path="Unity.RenderPipelines.Core.Editor.csproj" />
   <Project Path="Unity.Services.CloudCode.Authoring.Core.Editor.csproj" />
@@ -21,8 +20,8 @@
   <Project Path="Unity.Collections.csproj" />
   <Project Path="Unity.RenderPipelines.Universal.Runtime.csproj" />
   <Project Path="Unity.2D.IK.Runtime.csproj" />
-  <Project Path="Unity.Mirror.CodeGen.csproj" />
   <Project Path="Unity.VisualScripting.Core.Editor.csproj" />
+  <Project Path="Unity.Mirror.CodeGen.csproj" />
   <Project Path="Unity.RenderPipelines.Universal.Editor.csproj" />
   <Project Path="Unity.PerformanceTesting.Editor.csproj" />
   <Project Path="UnityEngine.TestRunner.csproj" />
@@ -54,6 +53,7 @@
   <Project Path="Unity.Services.Core.Editor.csproj" />
   <Project Path="Unity.Services.Core.csproj" />
   <Project Path="Unity.Services.Multiplayer.Editor.Shared.csproj" />
+  <Project Path="Unity.VisualScripting.Flow.csproj" />
   <Project Path="kcp2k.csproj" />
   <Project Path="Unity.Services.CloudCode.Shared.Editor.csproj" />
   <Project Path="Unity.PerformanceTesting.csproj" />

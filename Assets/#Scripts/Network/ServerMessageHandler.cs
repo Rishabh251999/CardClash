@@ -88,25 +88,30 @@ namespace CardClash
             return _serverRepo.MatchControllers.TryGetValue(roomCode, out controller);
         }
 
+
         [ServerCallback]
         internal void OnServerDeckMessage(NetworkConnectionToClient conn, ServerDeckMessage msg)
         {
-            if (!TryGetMatchController(conn, out var controller))
-            {
+            // Validate connection.
+            if (conn == null || conn.identity == null)
                 return;
-            }
 
-            if (msg.serverDeckOperation is ServerDeckOperation.QuitMatch)
+            // Ensure the connection belongs to a valid match.
+            if (!TryGetMatchController(conn, out var controller) || controller == null)
+                return;
+
+            // QuitMatch is allowed regardless of whose turn it is.
+            if (msg.serverDeckOperation == ServerDeckOperation.QuitMatch)
             {
                 _matchService.QuitMatch(conn, controller);
                 return;
             }
 
+            // All other deck operations require the current player's authorization.
             if (!controller.IsCurrentPlayer(conn))
-            {
                 return;
-            }
 
+            // Dispatch authorized deck operations.
             switch (msg.serverDeckOperation)
             {
                 case ServerDeckOperation.PlayCard:
@@ -122,13 +127,17 @@ namespace CardClash
                     break;
 
                 case ServerDeckOperation.PassTurn:
-                    controller.HandlePassTurn(conn); // Draw card first, then pass turn
+                    controller.HandlePassTurn(conn);
                     break;
 
                 case ServerDeckOperation.CallLastCard:
                     controller.HandleLastCardCall(conn);
                     break;
+
+                default:
+                    return;
             }
         }
+
     }
 }

@@ -104,10 +104,6 @@ namespace CardClash
                     _navigationController.OnRoomLeft();
                     break;
 
-                case ClientRoomOperation.MatchEndedByTimeout:
-                    // TODO
-                    break;
-
                 case ClientRoomOperation.Error:
                     break;
             }

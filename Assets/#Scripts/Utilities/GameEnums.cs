@@ -80,7 +80,6 @@ namespace CardClash
         GameLoaded,
         Started,
         MatchEndedByOwner, 
-        MatchEndedByTimeout,
         Error,
         QuickMatchQueued,
         QuickMatchFound,
