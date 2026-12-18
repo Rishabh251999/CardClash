@@ -650,12 +650,11 @@ namespace CardClash
                 if (conn == null)
                     continue;
 
-                // This is where TargetPlayWinSound / TargetPlayLoseSound get invoked,
-                // one per connected player, routed individually via TargetRpc.
                 if (entry.Key == winnerNetId)
-                    TargetPlayWinSound(conn);
+                    TargetWinner(conn);
+
                 else
-                    TargetPlayLoseSound(conn);
+                    TargetLoser(conn);
             }
         }
 
@@ -678,11 +677,16 @@ namespace CardClash
         #region Client Game End
 
         [TargetRpc]
-        private void TargetPlayWinSound(NetworkConnectionToClient target) => _effectsController.PlayGameEndSfx("win");
+        private void TargetWinner(NetworkConnectionToClient target)
+        {
+            _effectsController.PlayGameEndSfx("win");
+
+            _gameEndManager.ShowWinnerEffects();
+        }
 
         [TargetRpc]
-        private void TargetPlayLoseSound(NetworkConnectionToClient target) => _effectsController.PlayGameEndSfx("lose");
-
+        private void TargetLoser(NetworkConnectionToClient target) => _effectsController.PlayGameEndSfx("lose");
+        
         #endregion
 
 
@@ -831,18 +835,21 @@ namespace CardClash
         private void OnCurrentPlayerChanged(uint oldNetId, uint newNetId)
         {
             _handController.AwaitingDrawnCardDecision = false;
-
             _gameButtonManager.SetPassButtonInteractable(false);
-
             _handController.ClearCardSelection();
 
             if (_playerManager.GetPlayerGUI(oldNetId) is { } previousPlayerGUI)
                 previousPlayerGUI.ResetTurnTimer();
 
+            RefreshTurnDependentUI();
+        }
+
+        internal void RefreshTurnDependentUI()
+        {
             if (NetworkClient.localPlayer is not { netId: var selfNetId })
                 return;
 
-            var isSelf = newNetId == selfNetId;
+            var isSelf = _currentPlayerNetId == selfNetId;
 
             if (!isSelf)
                 _uiController.CancelPendingColorPicker(cancelPendingCardPlay: true);

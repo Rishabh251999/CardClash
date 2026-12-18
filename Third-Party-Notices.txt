@@ -1,0 +1,78 @@
+CardClash — Third-Party Notices
+================================
+
+This file lists third-party software, assets, and libraries bundled
+with or used by the CardClash Unity project, along with their licenses
+and attributions. It is provided for informational purposes; refer to
+each component's own license file (paths noted below) for the
+authoritative, complete license text.
+
+Unity Engine & Editor
+----------------------
+CardClash is built with Unity 6000.6.9f1 (Unity Technologies). Unity
+packages referenced by this project (see Packages/manifest.json) are
+distributed under Unity's package/component licensing terms; see
+https://unity.com/legal for Unity's terms and the applicable Unity
+Companion License for packages that use it.
+
+TextMesh Pro
+------------
+TextMesh Pro is a Unity-provided text rendering package used for all
+in-game UI text.
+- Bundled font: Liberation Sans, licensed under the SIL Open Font
+  License. See:
+  Assets/TextMesh Pro/Fonts/LiberationSans - OFL.txt
+
+Mirror Networking
+-----------------
+Mirror (https://mirror-networking.com/) is the networking library used
+for all client-server communication in this project.
+- License: MIT License
+  Copyright (c) 2015, Unity Technologies
+  Copyright (c) 2019, Mischa, Paul, Chris, Robin, Stephen and
+  Contributors
+  See: Assets/Mirror/LICENSE
+- Version: 96.0.1 (Assets/Mirror/version.txt)
+
+Mirror bundles several transport implementations, each with its own
+license:
+
+- kcp2k (KCP transport)
+  License: MIT License
+  Copyright (c) 2016 limpo1989; (c) 2020 Paul Pacheco; (c) 2020
+  Lymdun; (c) 2020 vis2k
+  See: Assets/Mirror/Transports/KCP/kcp2k/LICENSE.txt
+
+- SimpleWebTransport (WebSocket transport, used for WebGL builds)
+  License: MIT License
+  Copyright (c) 2020 James Frowen
+  See: Assets/Mirror/Transports/SimpleWeb/SimpleWeb/LICENSE
+
+- Edgegap transport and hosting integration
+  License: MIT License
+  Copyright (c) 2024 Edgegap
+  See: Assets/Mirror/Hosting/Edgegap/LICENSE.md
+
+DOTween
+-------
+DOTween (and DOTween Pro modules) by Daniele Giardini - Demigiant is
+used for tweening/animation.
+Copyright (c) 2014-2026 Daniele Giardini - Demigiant
+See: Assets/Plugins/Demigiant/DOTween/readme.txt
+Distributed under Demigiant's own DOTween license terms; refer to
+https://dotween.demigiant.com/ for the current license.
+
+Fonts
+-----
+- Lilita One (Assets/Fonts/LilitaOne) — a Google Fonts typeface,
+  licensed under the SIL Open Font License (OFL).
+- Rubik (Assets/Fonts/Rubik) — a Google Fonts typeface, licensed under
+  the SIL Open Font License (OFL).
+See https://scripts.sil.org/OFL for the full OFL license text.
+
+-----------------------------------------------------------------------
+
+This list reflects the third-party licenses and attributions found in
+this repository at the time of writing. If you add, update, or remove
+a third-party asset or library, update this file accordingly and keep
+the referenced license files alongside their respective components.

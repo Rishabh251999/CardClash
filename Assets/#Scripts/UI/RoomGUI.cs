@@ -68,23 +68,14 @@ namespace CardClash
         [ClientCallback]
         private void UpdateRoomIndicator(RoomInfo roomInfo)
         {
-            bool isFull = roomInfo.playerCount >= roomInfo.maxPlayers;
+            var isFull = roomInfo.playerCount >= roomInfo.maxPlayers;
+            var canJoin = !roomInfo.isStarted && !isFull;
 
-            if (roomInfo.isStarted)
-            {
-                _roomIndicatorImage.sprite = _roomGUISprites.redSprite;
-                _joinRoomButton.interactable = false;
-            }
-            else if (isFull)
-            {
-                _roomIndicatorImage.sprite = _roomGUISprites.yellowSprite;
-                _joinRoomButton.interactable = false;
-            }
-            else
-            {
-                _roomIndicatorImage.sprite = _roomGUISprites.greenSprite;
-                _joinRoomButton.interactable = true;
-            }
+            _roomIndicatorImage.sprite = roomInfo.isStarted ? _roomGUISprites.redSprite : isFull ? _roomGUISprites.yellowSprite
+                    : _roomGUISprites.greenSprite;
+
+            _joinRoomButton.interactable = canJoin;
+            _joinRoomButton.transform.GetChild(0) .GetComponent<TextMeshProUGUI>().alpha = canJoin ? 1f : 0.5f;
         }
     }
 

@@ -12,6 +12,12 @@ namespace CardClash
 
         #region Unity Lifecycle
 
+        public override void OnStartLocalPlayer()
+        {
+            if (CardGameController.Instance != null)
+                CardGameController.Instance.RefreshTurnDependentUI();
+        }
+
         public void TryPlayCard(Card card)
         {
             if (!isLocalPlayer)

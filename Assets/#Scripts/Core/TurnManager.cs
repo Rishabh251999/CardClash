@@ -267,12 +267,6 @@ namespace CardClash
 
             var netId = conn.identity.netId;
 
-            if (_controller.HasPendingDraw)
-            {
-                ResolvePendingDraw(netId);
-                return;
-            }
-
             if (_playersWhoDrewThisTurn.Contains(netId))
                 return;
 
@@ -314,6 +308,8 @@ namespace CardClash
             else
             {
                 _controller.PlayerManager.Registry.ClearLastDrawnCardId(netId);
+
+                _playersWhoDrewThisTurn.Remove(netId);
 
                 AdvanceTurn();
             }

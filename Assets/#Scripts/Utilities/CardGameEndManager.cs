@@ -10,7 +10,15 @@ namespace CardClash
 {
     public class CardGameEndManager : MonoBehaviour
     {
+        #region Scripts References
+
+        [SerializeField] private ConfettiBurst _confettiBurst;
+
+        #endregion
+
         #region UI References
+
+        [Space(5f)]
 
         [SerializeField] private GameEndPlayerGUI _playerGUI;
 
@@ -20,12 +28,19 @@ namespace CardClash
         [Space(2.5f)]
         [SerializeField] private Button _playAgainButton;
         [SerializeField] private Button _backToLobbyButton;
-        private RectTransform _rectTransform;
-        private Coroutine _visibilityCoroutine;
+        [Space(2.5f)]
+        [SerializeField] private Image _avatar;
 
         [Space(5)]
 
         [SerializeField] private RectTransform _standingsListContainer;
+
+        [Space(5f)]
+
+        [SerializeField] private GameObject _crown;
+
+        private RectTransform _rectTransform;
+        private Coroutine _visibilityCoroutine;
 
         #endregion
 
@@ -75,6 +90,12 @@ namespace CardClash
             CardGameController.Instance.CmdRequestPlayAgain();
         }
 
+        public void ShowWinnerEffects()
+        {
+            _crown.SetActive(true);
+            _confettiBurst.Play();
+        }
+
 
         public void ShowGameEndScreen(IReadOnlyList<GameEndPlayerInfo> standings)
         {
@@ -86,7 +107,12 @@ namespace CardClash
 
             if (sortedStandings.Count > 0)
             {
-                _winnerText.SetText($"{sortedStandings[0].PlayerName} Wins!");
+                var winner = sortedStandings[0];
+
+                _winnerText.SetText($"{winner.PlayerName} Wins!");
+
+                if (Resources.Load<Sprite>($"Avatars/{winner.AvatarId}") is { } avatarSprite)
+                    _avatar.sprite = avatarSprite;
             }
 
             foreach (var i in sortedStandings)
@@ -106,6 +132,8 @@ namespace CardClash
             ClearStandingsRows();
 
             _playAgainButton.gameObject.SetActive(false);
+
+            _crown.SetActive(false);
         }
 
         public void ShowPlayAgainButton() => _playAgainButton.gameObject.SetActive(true);

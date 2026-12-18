@@ -34,11 +34,11 @@ namespace CardClash
 
         public void SetPlayerInfo(int playerIndex, string playerName, int playerScore, int avatarIndex)
         {
-            _playerIndexText.SetText($"{playerIndex}");
             _playerNameText.SetText(playerName);
-            _playerScoreText.SetText($"{playerScore}");
+            _playerIndexText.SetText("{0}", playerIndex);
+            _playerScoreText.SetText("{0}", playerScore);
 
-            bool isTopRank = playerIndex == 1;
+            var isTopRank = playerIndex == 1;
 
             if (_image != null)
                 _image.sprite = isTopRank ? _winnerSprite : _normalSprite;
@@ -48,11 +48,8 @@ namespace CardClash
 
         private void SetAvatar(int avatarIndex)
         {
-            if (_playerAvatarImage == null) return;
-
-            var sprite = Resources.Load<Sprite>($"{AvatarsResourcePath}{avatarIndex}");
-            if (sprite != null)
-                _playerAvatarImage.sprite = sprite;
+            if (_playerAvatarImage is { } image && Resources.Load<Sprite>($"{AvatarsResourcePath}{avatarIndex}") is { } sprite)
+                image.sprite = sprite;
         }
     }
 }

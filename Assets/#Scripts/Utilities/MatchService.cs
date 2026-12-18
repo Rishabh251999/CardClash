@@ -25,10 +25,20 @@ namespace CardClash
 
         internal void StartGameLoading(NetworkConnectionToClient conn)
         {
-            conn.SendWithQuality(new ClientRoomMessage
+            if (conn == null)
+                return;
+
+            if (!_repo.PlayerRooms.TryGetValue(conn, out var roomCode) || 
+                !_repo.RoomConnections.TryGetValue(roomCode, out var connections))
+                return;
+
+            foreach (var playerConn in connections)
             {
-                clientRoomOperation = ClientRoomOperation.GameLoaded,
-            });
+                playerConn.SendWithQuality(new ClientRoomMessage
+                {
+                    clientRoomOperation = ClientRoomOperation.GameLoaded,
+                });
+            }
         }
 
         private void BeginMatch(Guid roomCode, IReadOnlyList<NetworkConnectionToClient> players, RoomInfo roomInfo)
@@ -78,8 +88,8 @@ namespace CardClash
                 foreach (var playerConn in players)
                     _repo.PlayerRooms.Remove(playerConn);
 
-                _repo.OpenRooms.Remove(roomCode);
-                _repo.RoomConnections.Remove(roomCode);
+                roomInfo.isStarted = true;
+                _repo.OpenRooms[roomCode] = roomInfo;
 
                 _sendRoomList?.Invoke();
             }
@@ -238,8 +248,10 @@ namespace CardClash
 
             controller.EndMatch();
 
-            _repo.MatchControllers.Remove(roomCode);
             _repo.RoomDecks.Remove(roomCode);
+            _repo.OpenRooms.Remove(roomCode);
+            _repo.RoomConnections.Remove(roomCode);
+            _repo.MatchControllers.Remove(roomCode);
 
             if (controller != null)
                 NetworkServer.Destroy(controller.gameObject);
